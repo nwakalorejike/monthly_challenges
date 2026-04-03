@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
 from django.urls import reverse
-
+from django.template.loader import render_to_string
 
 monthly_challenge = {
     "january": "this is my january for redemption!",
@@ -54,7 +54,6 @@ def monthly_challenges_nums(request, month):
 def monthly_challenges(request, month):
     try:
         message = monthly_challenge[month]
-        response_text = f"<h1 style='color: gray; font-family: Arial'>{message}</h1>"
+        return HttpResponse(response_text := render_to_string("challenges/challenges.html"))
     except:
         return HttpResponseNotFound("<h1 style='color: red; font-family: Arial'>this is not an option chief</h1>")       
-    return HttpResponse(response_text)
