@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block page_title %}all challenges{% endblock page_title %}
+
+{% load static %}
+
+{% block css_styling %}
+    <link rel="stylesheet" href="{% static 'challenges/index.css' %}">
+    <link rel="stylesheet" href="{% static 'challenges/partials/header.css' %}">
+{% endblock css_styling %}
+
+{% block body %}
+{% include "challenges/partials/header.html" %}
+
+<h1>All Available Month</h1>
+<ul>
+    {% for i in challenge_list %}
+    <li>
+        <a href="{% url "monthly-challenges" i %}">
+            {{ i|title }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock body %}
